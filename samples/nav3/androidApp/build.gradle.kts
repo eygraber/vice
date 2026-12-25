@@ -10,7 +10,11 @@ plugins {
 group = "samples-nav3-android"
 
 android {
-  compileSdk = libs.versions.android.sdk.compile.get().toInt()
+  compileSdk {
+    version = release(libs.versions.android.sdk.compile.get().toInt()) {
+      minorApiLevel = libs.versions.android.sdk.compileMinor.get().toInt()
+    }
+  }
 
   namespace = "com.eygraber.vice.samples.nav3.android"
 
