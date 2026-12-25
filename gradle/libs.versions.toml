@@ -2,6 +2,7 @@
 agp = "9.5.3"
 
 android-sdk-compile = "37"
+android-sdk-compileMinor = "1"
 android-sdk-target = "37"
 android-sdk-min = "24"
 

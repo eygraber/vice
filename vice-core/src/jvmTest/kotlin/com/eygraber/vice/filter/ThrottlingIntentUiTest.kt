@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.ComposeUiTestConfig
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.onNodeWithTag
@@ -473,7 +474,7 @@ class ThrottlingIntentUiTest {
 private fun runThrottlingUiTest(
   block: suspend ComposeUiTest.() -> Unit,
 ) = runComposeUiTest(
-  effectContext = UnconfinedTestDispatcher(),
+  config = ComposeUiTestConfig(effectContext = UnconfinedTestDispatcher()),
   block = block,
 )
 
