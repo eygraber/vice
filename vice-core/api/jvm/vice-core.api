@@ -72,10 +72,16 @@ public final class com/eygraber/vice/filter/ThrottlingIntent$DefaultImpls {
 
 public final class com/eygraber/vice/filter/ThrottlingIntentFilter : com/eygraber/vice/filter/ViceIntentFilter {
 	public static final field $stable I
+	public static final field Companion Lcom/eygraber/vice/filter/ThrottlingIntentFilter$Companion;
 	public fun <init> ()V
 	public fun <init> (Lkotlin/time/TimeSource$WithComparableMarks;)V
 	public synthetic fun <init> (Lkotlin/time/TimeSource$WithComparableMarks;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun filter (Ljava/lang/Object;)Z
+}
+
+public final class com/eygraber/vice/filter/ThrottlingIntentFilter$Companion {
+	public final fun getDefaultTimeSource ()Lkotlin/time/TimeSource$WithComparableMarks;
+	public final fun setDefaultTimeSource (Lkotlin/time/TimeSource$WithComparableMarks;)V
 }
 
 public abstract interface class com/eygraber/vice/filter/ViceIntentFilter {

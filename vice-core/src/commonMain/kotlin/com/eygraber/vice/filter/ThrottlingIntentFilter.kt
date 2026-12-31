@@ -1,5 +1,6 @@
 package com.eygraber.vice.filter
 
+import kotlin.concurrent.Volatile
 import kotlin.time.ComparableTimeMark
 import kotlin.time.TimeSource
 
@@ -9,10 +10,10 @@ import kotlin.time.TimeSource
  * with a matching [ThrottlingIntent.key] that occurred within the throttling interval.
  *
  * @property timeSource the [TimeSource] used to track time marks.
- * Defaults to [TimeSource.Monotonic].
+ * Defaults to the value of [defaultTimeSource] when the filter is created.
  */
 public class ThrottlingIntentFilter(
-  private val timeSource: TimeSource.WithComparableMarks = TimeSource.Monotonic,
+  private val timeSource: TimeSource.WithComparableMarks = defaultTimeSource,
 ) : ViceIntentFilter {
   private val lookup = HashMap<Any, ComparableTimeMark>()
 
@@ -41,5 +42,17 @@ public class ThrottlingIntentFilter(
     }
 
     else -> true
+  }
+
+  public companion object {
+    /**
+     * The [TimeSource] of each [ThrottlingIntentFilter] that is created without an explicit one.
+     * This includes the filters that VICE adds by default.
+     *
+     * Tests can replace it to control the throttle of the whole process.
+     * A change has no effect on filters that already exist.
+     */
+    @Volatile
+    public var defaultTimeSource: TimeSource.WithComparableMarks = TimeSource.Monotonic
   }
 }
