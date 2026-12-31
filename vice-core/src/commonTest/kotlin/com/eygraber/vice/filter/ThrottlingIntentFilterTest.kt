@@ -1,16 +1,24 @@
 package com.eygraber.vice.filter
 
+import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertFalse
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TestTimeSource
+import kotlin.time.TimeSource
 
 class ThrottlingIntentFilterTest {
   class DefaultThrottlingIntent : ThrottlingIntent
   class DefaultThrottlingIntent2 : ThrottlingIntent
   class CustomKeyThrottlingIntent(private val i: Int) : ThrottlingIntent {
     override fun key() = i
+  }
+
+  @AfterTest
+  fun resetDefaultTimeSource() {
+    ThrottlingIntentFilter.defaultTimeSource = TimeSource.Monotonic
   }
 
   @Test
@@ -133,6 +141,61 @@ class ThrottlingIntentFilterTest {
     testTimeSource += intent.interval
     assertFalse { filter.filter(intent) }
     testTimeSource += 1.milliseconds
+    assertTrue { filter.filter(intent) }
+  }
+
+  @Test
+  fun defaultTimeSource_isMonotonic() {
+    assertSame(
+      expected = TimeSource.Monotonic,
+      actual = ThrottlingIntentFilter.defaultTimeSource,
+    )
+  }
+
+  @Test
+  fun filter_usesTheDefaultTimeSource_whenThereIsNoExplicitTimeSource() {
+    val testTimeSource = TestTimeSource()
+    ThrottlingIntentFilter.defaultTimeSource = testTimeSource
+    val filter = ThrottlingIntentFilter()
+
+    val intent = DefaultThrottlingIntent()
+    assertTrue { filter.filter(intent) }
+    testTimeSource += intent.interval
+    assertFalse { filter.filter(intent) }
+    testTimeSource += 1.milliseconds
+    assertTrue { filter.filter(intent) }
+  }
+
+  @Test
+  fun filter_ignoresTheDefaultTimeSource_whenThereIsAnExplicitTimeSource() {
+    val defaultTimeSource = TestTimeSource()
+    val explicitTimeSource = TestTimeSource()
+    ThrottlingIntentFilter.defaultTimeSource = defaultTimeSource
+    val filter = ThrottlingIntentFilter(
+      timeSource = explicitTimeSource,
+    )
+
+    val intent = DefaultThrottlingIntent()
+    assertTrue { filter.filter(intent) }
+    defaultTimeSource += intent.interval + 1.milliseconds
+    assertFalse { filter.filter(intent) }
+    explicitTimeSource += intent.interval + 1.milliseconds
+    assertTrue { filter.filter(intent) }
+  }
+
+  @Test
+  fun filter_keepsItsTimeSource_whenTheDefaultTimeSourceChanges() {
+    val originalTimeSource = TestTimeSource()
+    val newTimeSource = TestTimeSource()
+    ThrottlingIntentFilter.defaultTimeSource = originalTimeSource
+    val filter = ThrottlingIntentFilter()
+
+    val intent = DefaultThrottlingIntent()
+    assertTrue { filter.filter(intent) }
+    ThrottlingIntentFilter.defaultTimeSource = newTimeSource
+    newTimeSource += intent.interval + 1.milliseconds
+    assertFalse { filter.filter(intent) }
+    originalTimeSource += intent.interval + 1.milliseconds
     assertTrue { filter.filter(intent) }
   }
 }

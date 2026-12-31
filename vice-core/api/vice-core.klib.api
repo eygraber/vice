@@ -80,6 +80,12 @@ final class com.eygraber.vice.filter/ThrottlingIntentFilter : com.eygraber.vice.
     constructor <init>(kotlin.time/TimeSource.WithComparableMarks = ...) // com.eygraber.vice.filter/ThrottlingIntentFilter.<init>|<init>(kotlin.time.TimeSource.WithComparableMarks){}[0]
 
     final fun filter(kotlin/Any): kotlin/Boolean // com.eygraber.vice.filter/ThrottlingIntentFilter.filter|filter(kotlin.Any){}[0]
+
+    final object Companion { // com.eygraber.vice.filter/ThrottlingIntentFilter.Companion|null[0]
+        final var defaultTimeSource // com.eygraber.vice.filter/ThrottlingIntentFilter.Companion.defaultTimeSource|{}defaultTimeSource[0]
+            final fun <get-defaultTimeSource>(): kotlin.time/TimeSource.WithComparableMarks // com.eygraber.vice.filter/ThrottlingIntentFilter.Companion.defaultTimeSource.<get-defaultTimeSource>|<get-defaultTimeSource>(){}[0]
+            final fun <set-defaultTimeSource>(kotlin.time/TimeSource.WithComparableMarks) // com.eygraber.vice.filter/ThrottlingIntentFilter.Companion.defaultTimeSource.<set-defaultTimeSource>|<set-defaultTimeSource>(kotlin.time.TimeSource.WithComparableMarks){}[0]
+    }
 }
 
 final val com.eygraber.vice.filter/com_eygraber_vice_filter_ThrottlingIntentFilter$stableprop // com.eygraber.vice.filter/com_eygraber_vice_filter_ThrottlingIntentFilter$stableprop|#static{}com_eygraber_vice_filter_ThrottlingIntentFilter$stableprop[0]

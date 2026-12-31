@@ -120,6 +120,17 @@ and add it to your `ViceContainer` when creating it.
 > `ThrottlingIntentFilter` is added to `ViceContainer` by default. If you provide your own `ViceIntentFilter`
 > and you want `ThrottlingIntentFilter` to be used as well you'll have to manually include it.
 
+`ThrottlingIntentFilter` measures time with `TimeSource.Monotonic`. A test can replace this time source for the
+whole process. The change also applies to the filters that VICE adds by default.
+
+```kotlin
+val testTimeSource = TestTimeSource()
+ThrottlingIntentFilter.defaultTimeSource = testTimeSource
+```
+
+Set it before you create the screens, because a filter keeps the time source that it was created with.
+To restore the default, set it to `TimeSource.Monotonic`.
+
 ## ViceCompositor
 
 The `ViceCompositor` combines data into a `ViewState`.
